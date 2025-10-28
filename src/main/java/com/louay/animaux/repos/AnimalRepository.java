@@ -3,14 +3,12 @@ package com.louay.animaux.repos;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 
 import com.louay.animaux.entities.Animal;
 import com.louay.animaux.entities.Groupe;
 
 import java.util.List;
 
-@RepositoryRestResource(path = "rest")
 public interface AnimalRepository extends JpaRepository<Animal, Long> {
     List<Animal> findByNomAnimal(String nom);
 

@@ -3,7 +3,8 @@ package com.louay.animaux.restcontrollers;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,8 +18,7 @@ import com.louay.animaux.service.AnimalService;
 import com.louay.animaux.service.GroupeService;
 
 @RestController
-@RequestMapping("/animaux/api")
-@CrossOrigin(origins = "http://localhost:4200")
+@RequestMapping("/users/animaux/api")
 public class AnimalRESTController {
     @Autowired
     AnimalService animalService;
@@ -26,10 +26,30 @@ public class AnimalRESTController {
     @Autowired
     GroupeService groupeService;
     
+    // Test endpoint
+    @RequestMapping(value="/test", method = RequestMethod.GET, produces = "text/plain")
+    public String testEndpoint() {
+        return "API Animaux fonctionne !";
+    }
+    
+    // Endpoint de diagnostic OAuth2 - retourne l'authentification courante
+    @GetMapping("/auth")
+    public Authentication getAuth(Authentication auth) {
+        return auth;
+    }
+    
     // Retourner tous les animaux
     @RequestMapping(method = RequestMethod.GET)
     public List<AnimalDTO> getAllAnimaux() {
-        return animalService.getAllAnimaux();
+        try {
+            List<AnimalDTO> animaux = animalService.getAllAnimaux();
+            System.out.println("Nombre d'animaux trouvés: " + animaux.size());
+            return animaux;
+        } catch (Exception e) {
+            System.err.println("Erreur lors de la récupération des animaux: " + e.getMessage());
+            e.printStackTrace();
+            throw e;
+        }
     }
     
     // Retourner un animal par son ID

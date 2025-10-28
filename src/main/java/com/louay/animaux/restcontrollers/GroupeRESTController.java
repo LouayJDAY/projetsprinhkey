@@ -2,7 +2,6 @@ package com.louay.animaux.restcontrollers;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,8 +13,7 @@ import com.louay.animaux.repos.GroupeRepository;
 import com.louay.animaux.entities.Animal;
 
 @RestController
-@RequestMapping("/api/groupes")
-@CrossOrigin("*")
+@RequestMapping("/users/api/groupes")
 public class GroupeRESTController {
     @Autowired
     GroupeService groupeService;
@@ -23,10 +21,24 @@ public class GroupeRESTController {
     @Autowired
     GroupeRepository groupeRepository;
     
+    // Test endpoint
+    @RequestMapping(value="/test", method = RequestMethod.GET, produces = "text/plain")
+    public String testGroupes() {
+        return "API Groupes fonctionne !";
+    }
+    
     // Retourner tous les groupes
     @RequestMapping(method = RequestMethod.GET)
     public List<Groupe> getAllGroupes() {
-        return groupeRepository.findAll();
+        try {
+            List<Groupe> groupes = groupeRepository.findAll();
+            System.out.println("Nombre de groupes trouvés: " + groupes.size());
+            return groupes;
+        } catch (Exception e) {
+            System.err.println("Erreur lors de la récupération des groupes: " + e.getMessage());
+            e.printStackTrace();
+            throw e;
+        }
     }
     
     // Retourner un groupe par son ID

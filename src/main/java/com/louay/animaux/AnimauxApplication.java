@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.data.rest.core.config.RepositoryRestConfiguration;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.modelmapper.ModelMapper;
+import jakarta.annotation.PostConstruct;
 
 import com.louay.animaux.entities.Animal;
 import com.louay.animaux.entities.Groupe;
@@ -15,7 +16,6 @@ import com.louay.animaux.entities.Role;
 import com.louay.animaux.entities.User;
 import com.louay.animaux.service.UserService;
 
-import jakarta.annotation.PostConstruct;
 import java.util.ArrayList;
 
 @SpringBootApplication
@@ -43,16 +43,34 @@ public class AnimauxApplication implements CommandLineRunner {
         userService.addRole(new Role(null, "USER"));
         // ajouter les users UNIQUEMENT s'ils n'existent pas déjà
         if (userService.findUserByUsername("admin") == null) {
-            userService.saveUser(new User(null, "admin", "123", true, new ArrayList<>()));
+            User admin = new User();
+            admin.setUsername("admin");
+            admin.setPassword("123");
+            admin.setEmail("admin@example.com");
+            admin.setEnabled(true);
+            admin.setRoles(new ArrayList<>());
+            userService.saveUser(admin);
             userService.addRoleToUser("admin", "ADMIN");
             userService.addRoleToUser("admin", "USER");
         }
         if (userService.findUserByUsername("nadhem") == null) {
-            userService.saveUser(new User(null, "nadhem", "123", true, new ArrayList<>()));
+            User nadhem = new User();
+            nadhem.setUsername("nadhem");
+            nadhem.setPassword("123");
+            nadhem.setEmail("nadhem@example.com");
+            nadhem.setEnabled(true);
+            nadhem.setRoles(new ArrayList<>());
+            userService.saveUser(nadhem);
             userService.addRoleToUser("nadhem", "USER");
         }
         if (userService.findUserByUsername("yassine") == null) {
-            userService.saveUser(new User(null, "yassine", "123", true, new ArrayList<>()));
+            User yassine = new User();
+            yassine.setUsername("yassine");
+            yassine.setPassword("123");
+            yassine.setEmail("yassine@example.com");
+            yassine.setEnabled(true);
+            yassine.setRoles(new ArrayList<>());
+            userService.saveUser(yassine);
             userService.addRoleToUser("yassine", "USER");
         }
     }
